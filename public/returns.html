@@ -6,17 +6,17 @@
   <title>Returns | Partwise</title>
 
   <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/brite/bootstrap.min.css">
+    href="vendor/bootstrap.min.css">
 
   <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    href="vendor/bootstrap-icons.min.css">
 
   <link rel="stylesheet" href="css/styles.css">
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
   <script src="js/cart-count.js" defer></script>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/angular@1.8.3/angular.min.js" defer></script>
+  <script src="vendor/jquery-3.7.1.min.js" defer></script>
+  <script src="vendor/angular-1.8.3.min.js" defer></script>
   <script src="js/returns.js" defer></script>
 </head>
 
@@ -111,7 +111,7 @@
 
           <div class="border rounded p-3 mb-3" ng-repeat="item in items">
             <div class="d-flex gap-3 align-items-center mb-2">
-              <img class="thumb" ng-src="{{item.image}}" alt="{{item.name}}">
+              <img class="thumb" ng-if="item.image" ng-src="{{item.image}}" alt="{{item.name}}">
               <span class="flex-grow-1">{{item.name}} - {{item.price | currency}}</span>
               <button type="button" class="btn btn-sm btn-danger" ng-click="removeItem($index)">Remove</button>
             </div>

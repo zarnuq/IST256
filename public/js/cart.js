@@ -8,10 +8,25 @@ function showResults() {
   const term = $('#search').val().toLowerCase();
   $('#results').empty();
   products.forEach(function (p) {
-    if (!(p.id + ' ' + p.description + ' ' + p.category).toLowerCase().includes(term)) return;
-    const row = $('<li class="list-group-item d-flex justify-content-between align-items-center"></li>');
-    row.append($('<span></span>').text(p.description + ' - $' + p.price.toFixed(2)));
-    row.append($('<button class="btn btn-sm btn-primary">Add</button>').click(function () { addToCart(p); }));
+    if (
+      !(p.id + ' ' + p.description + ' ' + p.category)
+        .toLowerCase()
+        .includes(term)
+    )
+      return;
+    const row = $(
+      '<li class="list-group-item d-flex justify-content-between align-items-center"></li>'
+    );
+    row.append(
+      $('<span></span>').text(p.description + ' - $' + p.price.toFixed(2))
+    );
+    row.append(
+      $('<button class="btn btn-sm btn-primary">Add</button>').click(
+        function () {
+          addToCart(p);
+        }
+      )
+    );
     $('#results').append(row);
   });
 }
@@ -24,7 +39,23 @@ function addToCart(p) {
     return;
   }
   $('#qty').removeClass('is-invalid');
-  cart.push({ id: p.id, description: p.description, category: p.category, unit: p.unit, price: p.price, quantity: qty });
+  const existing = cart.find(function (item) {
+    return item.id === p.id;
+  });
+  if (existing && existing.quantity + qty > 10) {
+    $('#qty').addClass('is-invalid');
+    return;
+  }
+  if (existing) existing.quantity += qty;
+  else
+    cart.push({
+      id: p.id,
+      description: p.description,
+      category: p.category,
+      unit: p.unit,
+      price: p.price,
+      quantity: qty
+    });
   showCart();
 }
 
@@ -34,12 +65,20 @@ function showCart() {
   $('#cartItems').empty();
   cart.forEach(function (item, i) {
     total += item.price * item.quantity;
-    const row = $('<li class="list-group-item d-flex justify-content-between align-items-center"></li>');
-    row.append($('<span></span>').text(item.quantity + ' x ' + item.description));
-    row.append($('<button class="btn btn-sm btn-danger">Remove</button>').click(function () {
-      cart.splice(i, 1);
-      showCart();
-    }));
+    const row = $(
+      '<li class="list-group-item d-flex justify-content-between align-items-center"></li>'
+    );
+    row.append(
+      $('<span></span>').text(item.quantity + ' x ' + item.description)
+    );
+    row.append(
+      $('<button class="btn btn-sm btn-danger">Remove</button>').click(
+        function () {
+          cart.splice(i, 1);
+          showCart();
+        }
+      )
+    );
     $('#cartItems').append(row);
   });
   $('#cartTotal').text(total.toFixed(2));
@@ -51,7 +90,10 @@ function showCart() {
 // ajax post to /api/cart
 function saveCart() {
   if (!cart.length) {
-    $('#saveMessage').attr('class', 'alert alert-danger mt-3').text('Your cart is empty. Add a product first.').prop('hidden', false);
+    $('#saveMessage')
+      .attr('class', 'alert alert-danger mt-3')
+      .text('Your cart is empty. Add a product first.')
+      .prop('hidden', false);
     return;
   }
   $.ajax({
@@ -59,11 +101,19 @@ function saveCart() {
     method: 'POST',
     contentType: 'application/json',
     data: JSON.stringify({ items: cart })
-  }).done(function (res) {
-    $('#saveMessage').attr('class', 'alert alert-success mt-3').text('Cart saved! ' + res.items.length + ' item(s).').prop('hidden', false);
-  }).fail(function () {
-    $('#saveMessage').attr('class', 'alert alert-danger mt-3').text('Could not reach the server. Run "node server.js" first.').prop('hidden', false);
-  });
+  })
+    .done(function (res) {
+      $('#saveMessage')
+        .attr('class', 'alert alert-success mt-3')
+        .text('Cart saved! ' + res.items.length + ' item(s).')
+        .prop('hidden', false);
+    })
+    .fail(function () {
+      $('#saveMessage')
+        .attr('class', 'alert alert-danger mt-3')
+        .text('Could not reach the server. Run "node server.js" first.')
+        .prop('hidden', false);
+    });
 }
 
 $(function () {

@@ -4,10 +4,14 @@
   "description": "Partwise PC parts store: Express + MongoDB",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node tests/integration.js"
   },
   "dependencies": {
     "express": "^5.3.0",
     "mongoose": "^9.12.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
   }
 }
