@@ -4,160 +4,166 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Returns | Partwise</title>
-
-  <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/brite/bootstrap.min.css">
-
-  <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/brite/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/styles.css">
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="js/cart-count.js" defer></script>
+  <script src="js/session.js" defer></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/angular@1.8.3/angular.min.js" defer></script>
   <script src="js/returns.js" defer></script>
 </head>
 
 <body class="d-flex flex-column min-vh-100" ng-app="returnsApp" ng-controller="ReturnsCtrl">
+  <a class="visually-hidden-focusable skip-link btn btn-dark position-absolute top-0 start-0 m-2" href="#main">Skip to main content</a>
 
   <!-- nav -->
   <nav class="navbar navbar-expand-lg bg-white sticky-top">
     <div class="container">
-      <a class="navbar-brand" href="index.html">
-        <i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>
-        Partwise
-      </a>
-
-      <button class="navbar-toggler" type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#mainNav"
-        aria-controls="mainNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>Partwise</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="index.html">Home</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="signup.html">Sign Up</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="members.html">Members</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="products.html">Shop</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="#">Builder</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link active" href="returns.html" aria-current="page">Returns</a>
-          </li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="signup.html">Sign Up</a></li>
+          <li class="nav-item"><a class="nav-link" href="members.html">Members</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="builder.html">Builder</a></li>
+          <li class="nav-item"><a class="nav-link active" href="returns.html" aria-current="page">Returns</a></li>
         </ul>
-
         <div class="d-flex gap-2">
-          <a class="btn btn-outline-dark position-relative" href="cart.html" aria-label="Cart">
-            <i class="bi bi-cart" aria-hidden="true"></i>
-          <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" hidden></span></a>
-
-          <a class="btn btn-primary" href="signup.html">
-            Join now
-          </a>
+          <a class="btn btn-outline-dark position-relative" href="cart.html" aria-label="Cart"><i class="bi bi-cart3" aria-hidden="true"></i><span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" hidden></span></a>
+          <div id="accountNav" class="d-flex gap-2"><a class="btn btn-outline-dark" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Join now</a></div>
         </div>
       </div>
     </div>
   </nav>
 
-  <main class="container py-5 flex-grow-1">
-    <h1 class="mb-4">Returns</h1>
-    <div class="row">
+  <!-- bootstrap checkout example -->
+  <main id="main" class="container flex-grow-1">
+    <div class="py-5 text-center">
+      <h1 class="h2">Returns</h1>
+      <p class="lead col-lg-8 mx-auto">Find the parts you want to send back, tell us why, and track the return here.</p>
+    </div>
 
-      <!-- search (jquery) -->
-      <div class="col-md-5 mb-4">
-        <h2 class="h5">Find products to return</h2>
-        <input type="search" class="form-control mb-2" id="search" placeholder="Search products">
-        <ul id="results" class="list-group"></ul>
+    <div class="alert alert-info" ng-if="loggedOut" ng-cloak>
+      <i class="bi bi-lock me-1" aria-hidden="true"></i>
+      Returns are tied to your account. <a href="login.html?next=returns.html" class="alert-link">Log in</a> or <a href="signup.html" class="alert-link">join</a> to start one.
+    </div>
+
+    <div class="row g-5">
+      <!-- search (jquery) + this member's returns -->
+      <div class="col-md-5 col-lg-4 order-md-last">
+        <h2 class="h4 mb-3">Find products</h2>
+        <label for="search" class="visually-hidden">Search products</label>
+        <div class="input-group mb-3">
+          <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+          <input type="search" class="form-control" id="search" placeholder="Search products…" autocomplete="off">
+        </div>
+        <ul id="results" class="list-group mb-4"></ul>
+
+        <!-- from GET /api/returns -->
+        <section ng-if="user" ng-cloak>
+          <h2 class="h4 d-flex justify-content-between align-items-center mb-3">
+            <span>Your returns</span>
+            <span class="badge bg-primary rounded-pill">{{mine.length}}</span>
+          </h2>
+          <p class="text-body-secondary" ng-if="!mine.length">No returns yet.</p>
+          <ul class="list-group" ng-if="mine.length">
+            <li class="list-group-item d-flex justify-content-between align-items-start gap-2 lh-sm" ng-repeat="r in mine">
+              <div class="min-w-0">
+                <h3 class="h6 my-0">{{r.id}}</h3>
+                <small class="text-body-secondary">{{r.date | date:'mediumDate'}} &middot; {{r.items.length}} item{{r.items.length === 1 ? '' : 's'}}: {{itemNames(r)}}</small>
+              </div>
+              <span class="badge rounded-pill" ng-class="r.status === 'Approved' ? 'text-bg-success' : 'text-bg-warning'">{{r.status}}</span>
+            </li>
+          </ul>
+        </section>
       </div>
 
-      <!-- return form -->
-      <div class="col-md-7">
-        <form class="card card-body" novalidate ng-submit="submit()">
-          <div class="row">
-            <div class="col-sm-6 mb-3">
-              <label for="fullName" class="form-label">Full name *</label>
-              <input class="form-control" id="fullName" ng-model="form.fullName" ng-class="{'is-invalid': errors.fullName}">
-              <div class="invalid-feedback" ng-bind="errors.fullName"></div>
-            </div>
-            <div class="col-sm-6 mb-3">
-              <label for="email" class="form-label">Email *</label>
-              <input type="email" class="form-control" id="email" ng-model="form.email" ng-class="{'is-invalid': errors.email}">
-              <div class="invalid-feedback" ng-bind="errors.email"></div>
-            </div>
-          </div>
-
-          <p class="form-label">Products to return *</p>
-          <p class="text-danger" ng-show="errors.items" ng-bind="errors.items"></p>
-
-          <div class="border rounded p-3 mb-3" ng-repeat="item in items">
-            <div class="d-flex gap-3 align-items-center mb-2">
-              <img class="thumb" ng-src="{{item.image}}" alt="{{item.name}}">
-              <span class="flex-grow-1">{{item.name}} - {{item.price | currency}}</span>
-              <button type="button" class="btn btn-sm btn-danger" ng-click="removeItem($index)">Remove</button>
-            </div>
-            <div class="row">
-              <div class="col-sm-6 mb-2">
-                <label class="form-label" for="reason{{$index}}">Reason for return *</label>
-                <select class="form-select" id="reason{{$index}}" ng-model="item.reason" ng-options="r for r in reasons"
-                  ng-class="{'is-invalid': errors['reason' + $index]}">
-                  <option value="">Choose...</option>
-                </select>
-                <div class="invalid-feedback" ng-bind="errors['reason' + $index]"></div>
+      <!-- return form (angular) -->
+      <div class="col-md-7 col-lg-8">
+        <form novalidate ng-submit="submit()">
+          <fieldset ng-disabled="!user">
+            <h2 class="h4 mb-3">Contact</h2>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="fullName" class="form-label">Full name *</label>
+                <input class="form-control" id="fullName" autocomplete="name" ng-model="form.fullName" ng-class="{'is-invalid': errors.fullName}">
+                <div class="invalid-feedback" ng-bind="errors.fullName"></div>
               </div>
-              <div class="col-sm-6 mb-2">
-                <label class="form-label" for="condition{{$index}}">Product condition *</label>
-                <select class="form-select" id="condition{{$index}}" ng-model="item.condition" ng-options="c for c in conditions"
-                  ng-class="{'is-invalid': errors['condition' + $index]}">
-                  <option value="">Choose...</option>
-                </select>
-                <div class="invalid-feedback" ng-bind="errors['condition' + $index]"></div>
+              <div class="col-sm-6">
+                <label for="email" class="form-label">Email *</label>
+                <input type="email" class="form-control" id="email" autocomplete="email" ng-model="form.email" ng-class="{'is-invalid': errors.email}">
+                <div class="invalid-feedback" ng-bind="errors.email"></div>
               </div>
             </div>
-          </div>
 
-          <div class="mb-3">
-            <label for="details" class="form-label">Other details</label>
-            <textarea class="form-control" id="details" rows="3" ng-model="form.details"></textarea>
-          </div>
+            <hr class="my-4">
 
-          <button type="submit" class="btn btn-primary">Submit return</button>
-          <div class="alert mt-3" ng-show="message" ng-class="success ? 'alert-success' : 'alert-danger'" ng-bind="message"></div>
+            <h2 class="h4 mb-3">Products to return *</h2>
+            <p class="text-danger small" ng-show="errors.items" ng-bind="errors.items"></p>
+            <p class="text-body-secondary" ng-if="!items.length">Search for a product and add it to start a return.</p>
+
+            <div class="card card-body mb-3" ng-repeat="item in items">
+              <div class="d-flex gap-3 align-items-center mb-3">
+                <img class="thumb" ng-src="{{item.image}}" alt="{{item.name}}">
+                <span class="flex-grow-1">{{item.name}} <span class="text-body-secondary">{{item.price | currency}}</span></span>
+                <button type="button" class="btn btn-sm btn-outline-danger" ng-click="removeItem($index)">Remove</button>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="reason{{$index}}">Reason for return *</label>
+                  <select class="form-select" id="reason{{$index}}" ng-model="item.reason" ng-options="r for r in reasons"
+                    ng-class="{'is-invalid': errors['reason' + $index]}">
+                    <option value="">Choose…</option>
+                  </select>
+                  <div class="invalid-feedback" ng-bind="errors['reason' + $index]"></div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="condition{{$index}}">Product condition *</label>
+                  <select class="form-select" id="condition{{$index}}" ng-model="item.condition" ng-options="c for c in conditions"
+                    ng-class="{'is-invalid': errors['condition' + $index]}">
+                    <option value="">Choose…</option>
+                  </select>
+                  <div class="invalid-feedback" ng-bind="errors['condition' + $index]"></div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="mb-3">
+              <label for="details" class="form-label">Other details</label>
+              <textarea class="form-control" id="details" rows="3" ng-model="form.details"></textarea>
+            </div>
+
+            <button type="submit" class="w-100 btn btn-primary btn-lg">Submit return</button>
+            <div class="alert mt-3" role="status" ng-show="message" ng-class="success ? 'alert-success' : 'alert-danger'" ng-bind="message"></div>
+          </fieldset>
         </form>
       </div>
     </div>
 
-    <!-- json view -->
-    <h2 class="h5 mt-4">returns.json</h2>
-    <pre class="border p-3 bg-light" ng-bind="returnDoc() | json"></pre>
+    <!-- json view, tucked away -->
+    <details class="dev-json my-5">
+      <summary class="small text-body-secondary">Developer view: returns.json</summary>
+      <pre class="bg-body-tertiary border rounded small p-3 mt-2" ng-bind="returnDoc() | json"></pre>
+    </details>
   </main>
 
-  <footer class="site-footer">
-    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
-      <span><strong>Partwise</strong> &middot; Web Development group project</span>
-      <span class="small">Oliver Aaron &middot; Jeremy Hou &middot; Miles Alford &middot; Anson Poon &middot; Aryan
-        Vir</span>
-    </div>
-  </footer>
+  <!-- footer: bootstrap footers example -->
+  <div class="container">
+    <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+      <p class="col-md-4 mb-0 text-body-secondary">&copy; 2026 Partwise &middot; Web Development group project</p>
+      <a href="index.html" class="col-md-4 d-flex align-items-center justify-content-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none" aria-label="Partwise home"><i class="bi bi-cpu-fill fs-4" aria-hidden="true"></i></a>
+      <p class="col-md-4 mb-0 small text-body-secondary text-md-end">Oliver Aaron &middot; Jeremy Hou &middot; Miles Alford &middot; Anson Poon &middot; Aryan Vir</p>
+    </footer>
+  </div>
 
 </body>
 </html>

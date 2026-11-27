@@ -6,6 +6,24 @@ angular.module('returnsApp', []).controller('ReturnsCtrl', function ($scope, $ht
   $scope.errors = {};
   $scope.reasons = ['Defective', 'Arrived damaged', 'Wrong item', 'Not compatible', 'Changed my mind'];
   $scope.conditions = ['New, unopened', 'Opened', 'Used', 'Damaged'];
+  $scope.mine = [];
+
+  // returns belong to the logged-in member: prefill their name and email, list their returns
+  function loadMine() {
+    $http.get('/api/returns').then(function (res) { $scope.mine = res.data; });
+  }
+  $http.get('/api/me').then(function (res) {
+    $scope.user = res.data;
+    $scope.form.fullName = res.data.fullName;
+    $scope.form.email = res.data.email;
+    loadMine();
+  }, function () {
+    $scope.loggedOut = true;
+  });
+
+  $scope.itemNames = function (r) {
+    return r.items.map(function (item) { return item.name; }).join(', ');
+  };
 
   // called from the jquery Return button
   $scope.addItem = function (p) {
@@ -40,9 +58,11 @@ angular.module('returnsApp', []).controller('ReturnsCtrl', function ($scope, $ht
     $http.post('/api/returns', $scope.returnDoc()).then(function (res) {
       $scope.success = true;
       $scope.message = 'Return submitted! Your return number is ' + res.data.id + '.';
-    }, function () {
+      $scope.items = [];
+      loadMine();
+    }, function (res) {
       $scope.success = false;
-      $scope.message = 'Could not reach the server. Run "node server.js" first.';
+      $scope.message = res.data && res.data.errors ? res.data.errors.join(' ') : 'Could not reach the server. Run "node server.js" first.';
     });
   };
 });

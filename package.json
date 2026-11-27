@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node tests/api.js"
+    "test": "node tests/build-rules.js && node tests/api.js"
   },
   "dependencies": {
     "express": "^5.3.0",

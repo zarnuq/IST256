@@ -1,11 +1,229 @@
-.card {
-    box-shadow: 4px 4px 0 #000;
+/* only what bootstrap utilities can't do; the look comes from bootswatch brite */
+
+/* above the sticky navbar when focused */
+.skip-link {
+    z-index: 1100;
 }
 
-.site-footer {
+/* prices and totals line up column to column */
+.list-group,
+.table,
+.product-price {
+    font-variant-numeric: tabular-nums;
+}
+
+/* from the bootstrap features example */
+.feature-icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.75rem;
+}
+
+/* from the bootstrap sign-in example: two fields stacked into one box */
+.form-signin {
+    max-width: 330px;
+    padding: 1rem;
+}
+
+.form-signin .form-floating:focus-within {
+    z-index: 2;
+}
+
+.form-signin input[type="email"] {
+    margin-bottom: -1px;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.form-signin input[type="password"] {
+    margin-bottom: 10px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+.product-img {
+    height: 190px;
+}
+
+/* the json view every page has, under a <details> */
+.dev-json summary {
+    cursor: pointer;
+}
+
+.dev-json pre {
+    max-height: 320px;
+}
+
+/* builder */
+
+.rig-card {
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 30%, #ffffff, #e6eadf 75%);
+}
+
+@media (min-width: 992px) {
+    .rig-card {
+        position: sticky;
+        top: 90px;
+    }
+}
+
+.rig-view {
+    height: 520px;
+    cursor: grab;
+    touch-action: none;
+}
+
+.rig-view:active {
+    cursor: grabbing;
+}
+
+.rig-view-hero {
+    height: 380px;
+    background: radial-gradient(circle at 50% 30%, #ffffff, #e6eadf 75%);
+    border: 2px solid #000;
+    border-radius: var(--bs-border-radius);
+}
+
+.rig-tip {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 1rem;
+    color: #555;
+    pointer-events: none;
+}
+
+/* stepper: numbered dots on a line, label under each */
+.stepper {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    /* overflow-x: auto clips vertically too, so leave room for the enlarged current dot */
+    padding: 0.35rem 0 0.25rem;
+    overflow-x: auto;
+}
+
+.stepper li {
+    flex: 1 0 4.5rem;
+    position: relative;
+}
+
+/* the connecting line, drawn from each dot back to the previous one */
+.stepper li + li::before {
+    content: "";
+    position: absolute;
+    top: 1.05rem;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background: #cfd3c8;
+}
+
+.stepper li.done + li::before,
+.stepper li.done + li.done::before {
     background: #000;
-    color: #fff;
-    padding: 1.75rem 0;
+}
+
+.stepper button {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 0.25rem;
+    border: 0;
+    background: none;
+    color: inherit;
+}
+
+.stepper .dot {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 2px solid #000;
+    border-radius: 50%;
+    background: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.stepper .lbl {
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #555;
+}
+
+.stepper .done .dot {
+    background: #000;
+    color: var(--bs-primary);
+}
+
+.stepper .current .dot {
+    background: var(--bs-primary);
+    color: #000;
+    transform: scale(1.12);
+    box-shadow: 2px 2px 0 #000;
+}
+
+.stepper .current .lbl {
+    color: #000;
+}
+
+.stepper button:disabled {
+    cursor: not-allowed;
+}
+
+.stepper button:disabled .dot {
+    border-color: #b9beb2;
+    color: #9aa092;
+}
+
+.stepper button:disabled .lbl {
+    color: #9aa092;
+}
+
+.stepper button:not(:disabled):hover .dot {
+    transform: scale(1.12);
+}
+
+@media (max-width: 767.98px) {
+    .stepper li:not(.current) .lbl {
+        display: none;
+    }
+}
+
+.part-thumb {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 0.5rem;
+    background: var(--bs-tertiary-bg);
+}
+
+.part-thumb img {
+    width: 88%;
+    height: 88%;
+    object-fit: contain;
+}
+
+@media (max-width: 575.98px) {
+    .rig-view {
+        height: 360px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stepper .dot {
+        transition: none;
+    }
 }
 
 /* returns page images */
@@ -13,4 +231,58 @@
     width: 50px;
     height: 50px;
     object-fit: contain;
+}
+
+.rig-fallback {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    margin: 0;
+    padding: 2rem;
+    text-align: center;
+    color: #555;
+}
+
+/* keeps the form title clear of the sticky navbar when edit scrolls to it */
+#productForm {
+    scroll-margin-top: 90px;
+}
+
+.part-thumb-lg {
+    width: 72px;
+    height: 72px;
+}
+
+.qty {
+    width: 8.5rem;
+}
+
+/* hide the number spinners: the input group has its own - and + */
+.qty input::-webkit-inner-spin-button,
+.qty input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+}
+
+.qty input {
+    -moz-appearance: textfield;
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+/* fixed price column so every row's quantity control lines up */
+.cart-price {
+    width: 6.5rem;
+}
+
+/* the narrow qty field has no room for bootstrap's invalid icon; the red border and message are enough */
+.qty .form-control.is-invalid {
+    background-image: none;
+    padding-right: 0.5rem;
+}
+
+/* angular hides these itself once it boots; this stops them flashing before then */
+[ng-cloak] {
+    display: none !important;
 }

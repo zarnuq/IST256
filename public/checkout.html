@@ -4,139 +4,121 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Checkout | Partwise</title>
-
-  <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/brite/bootstrap.min.css">
-
-  <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/brite/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/styles.css">
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
   <script src="js/cart-count.js" defer></script>
+  <script src="js/session.js" defer></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/angular@1.8.3/angular.min.js" defer></script>
   <script src="js/checkout.js" defer></script>
 </head>
 
 <body class="d-flex flex-column min-vh-100" ng-app="checkoutApp" ng-controller="CheckoutCtrl">
+  <a class="visually-hidden-focusable skip-link btn btn-dark position-absolute top-0 start-0 m-2" href="#main">Skip to main content</a>
 
   <!-- nav -->
   <nav class="navbar navbar-expand-lg bg-white sticky-top">
     <div class="container">
-      <a class="navbar-brand" href="index.html">
-        <i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>
-        Partwise
-      </a>
-
-      <button class="navbar-toggler" type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#mainNav"
-        aria-controls="mainNav"
-        aria-expanded="false"
-        aria-label="Toggle navigation">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>Partwise</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="index.html">Home</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="signup.html">Sign Up</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="members.html">Members</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="products.html">Shop</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="#">Builder</a>
-          </li>
-
-          <li class="nav-item">
-            <a class="nav-link" href="returns.html">Returns</a>
-          </li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="signup.html">Sign Up</a></li>
+          <li class="nav-item"><a class="nav-link" href="members.html">Members</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="builder.html">Builder</a></li>
+          <li class="nav-item"><a class="nav-link" href="returns.html">Returns</a></li>
         </ul>
-
         <div class="d-flex gap-2">
-          <a class="btn btn-outline-dark position-relative" href="cart.html" aria-label="Cart">
-            <i class="bi bi-cart" aria-hidden="true"></i>
-          <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" hidden></span></a>
-
-          <a class="btn btn-primary" href="signup.html">
-            Join now
-          </a>
+          <a class="btn btn-outline-dark position-relative" href="cart.html" aria-label="Cart"><i class="bi bi-cart3" aria-hidden="true"></i><span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" hidden></span></a>
+          <div id="accountNav" class="d-flex gap-2"><a class="btn btn-outline-dark" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Join now</a></div>
         </div>
       </div>
     </div>
   </nav>
 
-  <main class="container py-5 flex-grow-1">
-    <h1 class="mb-4">Checkout</h1>
-    <div class="row">
+  <!-- bootstrap checkout example -->
+  <main id="main" class="container flex-grow-1">
+    <div class="py-5 text-center">
+      <h1 class="h2">Checkout</h1>
+      <p class="lead col-lg-8 mx-auto">Tell us who you are and how you want your parts delivered.</p>
+    </div>
 
-      <!-- order form -->
-      <div class="col-md-7 mb-4">
-        <form class="card card-body" novalidate ng-submit="submit()">
-          <div class="mb-3">
-            <label for="fullName" class="form-label">Full name *</label>
-            <input class="form-control" id="fullName" ng-model="form.fullName" ng-class="{'is-invalid': errors.fullName}">
-            <div class="invalid-feedback" ng-bind="errors.fullName"></div>
+    <div class="row g-5">
+      <!-- summary (jquery) -->
+      <div class="col-md-5 col-lg-4 order-md-last">
+        <h2 class="h4 mb-3">Your order</h2>
+        <ul id="summary" class="list-group mb-3"></ul>
+        <div class="d-flex justify-content-between px-3 fw-bold">
+          <span>Total (USD)</span>
+          <span>$<span id="total">0.00</span></span>
+        </div>
+      </div>
+
+      <!-- order form (angular) -->
+      <div class="col-md-7 col-lg-8">
+        <form novalidate ng-submit="submit()">
+          <h2 class="h4 mb-3">Contact</h2>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label for="fullName" class="form-label">Full name *</label>
+              <input class="form-control" id="fullName" autocomplete="name" ng-model="form.fullName" ng-class="{'is-invalid': errors.fullName}">
+              <div class="invalid-feedback" ng-bind="errors.fullName"></div>
+            </div>
+            <div class="col-sm-6">
+              <label for="email" class="form-label">Email *</label>
+              <input type="email" class="form-control" id="email" autocomplete="email" ng-model="form.email" ng-class="{'is-invalid': errors.email}">
+              <div class="invalid-feedback" ng-bind="errors.email"></div>
+            </div>
           </div>
 
-          <div class="mb-3">
-            <label for="email" class="form-label">Email *</label>
-            <input type="email" class="form-control" id="email" ng-model="form.email" ng-class="{'is-invalid': errors.email}">
-            <div class="invalid-feedback" ng-bind="errors.email"></div>
-          </div>
+          <hr class="my-4">
 
-          <div class="mb-3">
-            <p class="form-label">Delivery *</p>
+          <h2 class="h4 mb-3">Delivery *</h2>
+          <div class="my-3">
             <div class="form-check" ng-repeat="d in ['Standard shipping', 'Express shipping', 'Store pickup']">
-              <input class="form-check-input" type="radio" id="d{{$index}}" value="{{d}}" ng-model="form.delivery">
+              <input class="form-check-input" type="radio" name="delivery" id="d{{$index}}" value="{{d}}" ng-model="form.delivery">
               <label class="form-check-label" for="d{{$index}}" ng-bind="d"></label>
             </div>
             <div class="text-danger small" ng-bind="errors.delivery"></div>
           </div>
 
-          <div class="form-check mb-3">
+          <hr class="my-4">
+
+          <div class="form-check">
             <input class="form-check-input" type="checkbox" id="assembly" ng-model="form.assembly">
             <label class="form-check-label" for="assembly">Build my PC for me</label>
           </div>
 
-          <button type="submit" class="btn btn-primary">Place order</button>
-          <div class="alert alert-success mt-3" ng-show="message" ng-bind="message"></div>
+          <hr class="my-4">
+
+          <button type="submit" class="w-100 btn btn-primary btn-lg">Place order</button>
+          <div class="alert alert-success mt-3" role="status" ng-show="message" ng-bind="message"></div>
         </form>
       </div>
-
-      <!-- summary (jquery) -->
-      <div class="col-md-5">
-        <h2 class="h5">Order summary</h2>
-        <ul id="summary" class="list-group mb-2"></ul>
-        <p>Total: $<span id="total">0.00</span></p>
-      </div>
     </div>
 
-    <!-- json view -->
-    <h2 class="h5 mt-4">order.json</h2>
-    <pre class="border p-3 bg-light" ng-bind="order() | json"></pre>
+    <!-- json view, tucked away -->
+    <details class="dev-json my-5">
+      <summary class="small text-body-secondary">Developer view: order.json</summary>
+      <pre class="bg-body-tertiary border rounded small p-3 mt-2" ng-bind="order() | json"></pre>
+    </details>
   </main>
 
-  <footer class="site-footer">
-    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
-      <span><strong>Partwise</strong> &middot; Web Development group project</span>
-      <span class="small">Oliver Aaron &middot; Jeremy Hou &middot; Miles Alford &middot; Anson Poon &middot; Aryan
-        Vir</span>
-    </div>
-  </footer>
+  <!-- footer: bootstrap footers example -->
+  <div class="container">
+    <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+      <p class="col-md-4 mb-0 text-body-secondary">&copy; 2026 Partwise &middot; Web Development group project</p>
+      <a href="index.html" class="col-md-4 d-flex align-items-center justify-content-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none" aria-label="Partwise home"><i class="bi bi-cpu-fill fs-4" aria-hidden="true"></i></a>
+      <p class="col-md-4 mb-0 small text-body-secondary text-md-end">Oliver Aaron &middot; Jeremy Hou &middot; Miles Alford &middot; Anson Poon &middot; Aryan Vir</p>
+    </footer>
+  </div>
 
 </body>
 </html>

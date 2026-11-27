@@ -1,6 +1,6 @@
 // checkout page (angular + jquery)
 
-const cart = JSON.parse(localStorage.getItem('partwise.cart') || '[]');
+const cart = readCart();
 
 angular.module('checkoutApp', []).controller('CheckoutCtrl', function ($scope, $http) {
   $scope.form = { fullName: '', email: '', delivery: '', assembly: false };

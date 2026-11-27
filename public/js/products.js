@@ -74,32 +74,36 @@ function startEdit(p) {
   $('#formTitle').text('Edit ' + p.id);
   $('#saveBtn').text('Save changes');
   $('#formAlert').prop('hidden', true);
+  bootstrap.Collapse.getOrCreateInstance('#catalogAdmin', { toggle: false }).show();
   $('#productForm')[0].scrollIntoView({ behavior: 'smooth' });
 }
 
-// same cart the cart page uses
 function addToCart(p, button) {
-  const cart = JSON.parse(localStorage.getItem('partwise.cart') || '[]');
-  const item = cart.find(function (x) { return x.id === p.id; });
-  if (item) item.quantity += 1;
-  else cart.push({ id: p.id, description: p.description, category: p.category, unit: p.unit, price: p.price, quantity: 1 });
-  localStorage.setItem('partwise.cart', JSON.stringify(cart));
-  updateCartCount();
-  $(button).text('Added!');
-  setTimeout(function () { $(button).text('Add to cart'); }, 1000);
+  cartAdd(p, 1);
+  $(button).html('<i class="bi bi-check-lg me-1" aria-hidden="true"></i>Added');
+  setTimeout(function () { $(button).html('<i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Add to cart'); }, 1000);
 }
 
-// one product card. using .text() so html doesnt get injected
+// one product card, laid out like bootstrap's album example. using .text() so html doesnt get injected
 function card(p) {
   const body = $('<div class="card-body d-flex flex-column">').append(
-    $('<p class="small text-body-secondary mb-1">').text(p.category + ' · ' + p.id),
+    $('<div class="d-flex justify-content-between align-items-start gap-2 mb-2">').append(
+      $('<span class="badge text-bg-light border">').text(p.category),
+      $('<small class="text-body-secondary text-truncate">').text(p.id)
+    ),
     $('<h3 class="h6 card-title">').text(p.description),
-    $('<p class="card-text small">').text(p.additionalInfo),
-    $('<p class="fw-bold mt-auto">').text('$' + p.price.toFixed(2) + ' / ' + p.unit),
-    $('<div class="d-flex gap-2">').append(
-      $('<button type="button" class="btn btn-sm btn-dark">Add to cart</button>').on('click', function () { addToCart(p, this); }),
-      $('<button type="button" class="btn btn-sm btn-primary">Edit</button>').on('click', function () { startEdit(p); }),
-      $('<button type="button" class="btn btn-sm btn-outline-danger">Delete</button>').on('click', function () {
+    $('<p class="card-text small text-body-secondary">').text(p.additionalInfo),
+    $('<div class="d-flex align-items-baseline gap-1 mt-auto mb-3">').append(
+      $('<span class="product-price fs-5 fw-bold">').text('$' + p.price.toFixed(2)),
+      $('<small class="text-body-secondary">').text('/ ' + p.unit)
+    ),
+    $('<div class="d-flex justify-content-between align-items-center gap-2">').append(
+      $('<button type="button" class="btn btn-sm btn-primary"><i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Add to cart</button>').on('click', function () { addToCart(p, this); }),
+      $('<div class="btn-group">').append(
+      $('<button type="button" class="btn btn-sm btn-outline-secondary" title="Edit"><i class="bi bi-pencil" aria-hidden="true"></i></button>')
+        .attr('aria-label', 'Edit ' + p.description).on('click', function () { startEdit(p); }),
+      $('<button type="button" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash" aria-hidden="true"></i></button>')
+        .attr('aria-label', 'Delete ' + p.description).on('click', function () {
         if (!confirm('Delete ' + p.description + '?')) return;
         $.ajax({ url: '/api/products/' + p.id, method: 'DELETE' })
           .done(function () {
@@ -108,14 +112,15 @@ function card(p) {
           })
           .fail(serverError);
       })
+      )
     )
   );
-  const cardDiv = $('<div class="card h-100">');
+  const cardDiv = $('<div class="card h-100 shadow-sm">');
   if (p.image) {
-    cardDiv.append($('<img class="card-img-top p-3" height="180" style="object-fit: contain">').attr({ src: p.image, alt: p.description }));
+    cardDiv.append($('<img class="card-img-top product-img object-fit-contain p-3 bg-body-tertiary border-bottom" loading="lazy">').attr({ src: p.image, alt: p.description }));
   }
   cardDiv.append(body);
-  return $('<div class="col-md-6 col-lg-4">').append(cardDiv);
+  return $('<div class="col-sm-6 col-lg-4 col-xl-3">').append(cardDiv);
 }
 
 // redraw cards + json

@@ -1,6 +1,6 @@
 // billing page (angular)
 
-const cart = JSON.parse(localStorage.getItem('partwise.cart') || '[]');
+const cart = readCart();
 
 angular.module('billingApp', []).controller('BillingCtrl', function ($scope, $http) {
   $scope.form = { fullName: '', address: '', cardNumber: '', expiration: '', cvv: '' };

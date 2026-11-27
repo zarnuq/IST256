@@ -37,13 +37,14 @@ function validateMember(member) {
   return errors;
 }
 
-// bootstrap is-invalid + message, focus first bad field
+// bootstrap is-invalid + message on every named input, focus first bad field
 function showErrors(form, errors) {
-  FIELDS.forEach(function (name) {
-    const input = form.elements[name];
-    input.classList.toggle('is-invalid', Boolean(errors[name]));
-    input.nextElementSibling.textContent = errors[name] || '';
+  form.querySelectorAll('input[name]').forEach(function (input) {
+    input.classList.toggle('is-invalid', Boolean(errors[input.name]));
+    input.nextElementSibling.textContent = errors[input.name] || '';
   });
   const firstBad = form.querySelector('.is-invalid');
   if (firstBad) firstBad.focus();
 }
+
+if (typeof module !== 'undefined') module.exports = { FIELDS: FIELDS, validateMember: validateMember };

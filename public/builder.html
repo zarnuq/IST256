@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Builder | Partwise</title>
+
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/brite/bootstrap.min.css">
+
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/cart-count.js" defer></script>
+  <script src="js/session.js" defer></script>
+  <script src="js/build-rules.js" defer></script>
+  <script type="module" src="js/builder.js"></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable skip-link btn btn-dark position-absolute top-0 start-0 m-2" href="#main">Skip to main content</a>
+
+  <!-- nav -->
+  <nav class="navbar navbar-expand-lg bg-white sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>
+        Partwise
+      </a>
+
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="signup.html">Sign Up</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="members.html">Members</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="products.html">Shop</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link active" href="builder.html" aria-current="page">Builder</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="returns.html">Returns</a>
+          </li>
+        </ul>
+
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-dark position-relative" href="cart.html" aria-label="Cart">
+            <i class="bi bi-cart3" aria-hidden="true"></i>
+          <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" hidden></span></a>
+
+          <div id="accountNav" class="d-flex gap-2"><a class="btn btn-outline-dark" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Join now</a></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main" class="container flex-grow-1">
+    <div class="py-5 text-center">
+      <h1 class="h2">Build it one part at a time</h1>
+      <p class="lead col-lg-8 mx-auto">Pick each part in order. Parts that won't fit your build are greyed out, with the reason.</p>
+      <button type="button" class="btn btn-outline-secondary my-2" id="resetBuild"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Start over</button>
+    </div>
+
+    <!-- steps -->
+    <nav aria-label="Build steps" class="mb-4">
+      <ol id="stepList" class="stepper"></ol>
+    </nav>
+
+    <div class="row g-4">
+      <!-- 3d view -->
+      <div class="col-lg-7">
+        <div class="card rig-card">
+          <div id="rigView" class="rig-view" role="img" aria-label="3D preview of your build"></div>
+          <p class="rig-tip small mb-0"><i class="bi bi-hand-index" aria-hidden="true"></i> Drag to rotate, scroll to zoom</p>
+        </div>
+      </div>
+
+      <!-- picker -->
+      <div class="col-lg-5">
+        <section id="pickerPane" class="card">
+          <header class="card-body pb-2">
+            <p class="small text-body-secondary mb-1" id="stepNum">Step 1 of 8</p>
+            <h2 class="h4 fw-bold mb-1" id="stepTitle">Choose your case</h2>
+            <p class="text-body-secondary small mb-0" id="stepHint"></p>
+          </header>
+          <div id="options" class="list-group list-group-flush border-top border-bottom" role="radiogroup" aria-labelledby="stepTitle"></div>
+          <footer class="card-footer sticky-bottom d-flex align-items-center justify-content-between gap-3 py-3">
+            <button type="button" class="btn btn-outline-dark" id="backBtn"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Back</button>
+            <div class="text-center lh-sm">
+              <div class="small text-body-secondary">Build total</div>
+              <strong class="fs-5" id="buildTotal">$0.00</strong>
+            </div>
+            <button type="button" class="btn btn-primary" id="nextBtn">Next <i class="bi bi-arrow-right"></i></button>
+          </footer>
+        </section>
+
+        <section id="reviewPane" class="card" hidden>
+          <header class="card-body pb-2">
+            <p class="small text-body-secondary mb-1">All set</p>
+            <h2 class="h4 fw-bold mb-0">Review your build</h2>
+          </header>
+          <ul id="reviewRows" class="list-group list-group-flush border-top border-bottom"></ul>
+          <div id="reviewIssues" class="alert alert-danger m-3" role="alert" hidden></div>
+          <footer class="card-footer sticky-bottom d-flex align-items-center justify-content-between gap-3 py-3">
+            <button type="button" class="btn btn-outline-dark" id="editBuild"><i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit</button>
+            <div class="text-center lh-sm">
+              <div class="small text-body-secondary">Total</div>
+              <strong class="fs-5" id="reviewTotal">$0.00</strong>
+            </div>
+            <button type="button" class="btn btn-primary" id="addBuild"><i class="bi bi-cart-plus me-1" aria-hidden="true"></i>Add to cart</button>
+          </footer>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- footer: bootstrap footers example -->
+  <div class="container">
+    <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+      <p class="col-md-4 mb-0 text-body-secondary">&copy; 2026 Partwise &middot; Web Development group project</p>
+      <a href="index.html" class="col-md-4 d-flex align-items-center justify-content-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none" aria-label="Partwise home"><i class="bi bi-cpu-fill fs-4" aria-hidden="true"></i></a>
+      <p class="col-md-4 mb-0 small text-body-secondary text-md-end">Oliver Aaron &middot; Jeremy Hou &middot; Miles Alford &middot; Anson Poon &middot; Aryan Vir</p>
+    </footer>
+  </div>
+
+</body>
+</html>

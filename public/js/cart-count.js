@@ -1,8 +1,23 @@
-// cart number in the navbar
+// shared cart helpers + the cart number in the navbar
+
+function readCart() {
+  return JSON.parse(localStorage.getItem('partwise.cart') || '[]');
+}
+
+// adds qty of a product, merging with a line that's already there. returns the new cart
+function cartAdd(p, qty) {
+  const cart = readCart();
+  const item = cart.find(function (x) { return x.id === p.id; });
+  if (item) item.quantity += qty;
+  else cart.push({ id: p.id, description: p.description, category: p.category, unit: p.unit, price: p.price, quantity: qty });
+  localStorage.setItem('partwise.cart', JSON.stringify(cart));
+  updateCartCount();
+  return cart;
+}
+
 function updateCartCount() {
-  const cart = JSON.parse(localStorage.getItem('partwise.cart') || '[]');
   let count = 0;
-  cart.forEach(function (item) { count += item.quantity; });
+  readCart().forEach(function (item) { count += item.quantity; });
   const badge = document.getElementById('cartCount');
   if (!badge) return;
   badge.textContent = count;

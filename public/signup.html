@@ -8,137 +8,131 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body class="d-flex flex-column min-vh-100">
+  <a class="visually-hidden-focusable skip-link btn btn-dark position-absolute top-0 start-0 m-2" href="#main">Skip to main content</a>
+
   <!-- nav -->
   <nav class="navbar navbar-expand-lg bg-white sticky-top">
     <div class="container">
-      <a class="navbar-brand" href="index.html"><i class="bi bi-cpu-fill me-1"></i>Partwise</a>
+      <a class="navbar-brand" href="index.html"><i class="bi bi-cpu-fill me-1" aria-hidden="true"></i>Partwise</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
-
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav me-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="index.html">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link active" href="signup.html">Sign Up
-              <span class="visually-hidden">(current)</span>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="members.html">Members</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="products.html">Shop</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Builder</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="returns.html">Returns</a>
-          </li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="signup.html" aria-current="page">Sign Up</a></li>
+          <li class="nav-item"><a class="nav-link" href="members.html">Members</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="builder.html">Builder</a></li>
+          <li class="nav-item"><a class="nav-link" href="returns.html">Returns</a></li>
         </ul>
         <div class="d-flex gap-2">
-          <a class="btn btn-outline-dark position-relative" href="cart.html" aria-label="Cart"><i class="bi bi-cart3"></i><span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" hidden></span></a>
-          <a class="btn btn-primary" href="signup.html">Join now</a>
+          <a class="btn btn-outline-dark position-relative" href="cart.html" aria-label="Cart"><i class="bi bi-cart3" aria-hidden="true"></i><span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" hidden></span></a>
+          <div id="accountNav" class="d-flex gap-2"><a class="btn btn-outline-dark" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Join now</a></div>
         </div>
       </div>
     </div>
   </nav>
-  <main class="flex-grow-1 py-5">
-    <div class="container">
-      <div class="mb-4">
-        <h1 class="fw-bold mb-1">Create your account</h1>
-        <p class="mb-0">Join Partwise to save builds and check out parts. Fields marked * are required.</p>
+
+  <!-- bootstrap checkout example -->
+  <main id="main" class="container flex-grow-1">
+    <div class="py-5 text-center">
+      <h1 class="h2">Create your account</h1>
+      <p class="lead col-lg-8 mx-auto">Join Partwise to save builds and check out parts. Fields marked * are required.</p>
+    </div>
+
+    <div class="row g-5 mb-5">
+      <!-- rules -->
+      <div class="col-md-5 col-lg-4 order-md-last">
+        <h2 class="h4 mb-3"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Validation rules</h2>
+        <ul class="list-group mb-3">
+          <li class="list-group-item lh-sm"><h3 class="h6 my-0">Name</h3><small class="text-body-secondary">2 to 60 letters (spaces, hyphens and apostrophes allowed)</small></li>
+          <li class="list-group-item lh-sm"><h3 class="h6 my-0">Email</h3><small class="text-body-secondary">A valid format, not already registered</small></li>
+          <li class="list-group-item lh-sm"><h3 class="h6 my-0">Age</h3><small class="text-body-secondary">A whole number from 13 to 120</small></li>
+          <li class="list-group-item lh-sm"><h3 class="h6 my-0">Phone</h3><small class="text-body-secondary">Optional, 10 to 15 digits if provided</small></li>
+          <li class="list-group-item lh-sm"><h3 class="h6 my-0">Address</h3><small class="text-body-secondary">5 to 120 characters</small></li>
+          <li class="list-group-item lh-sm"><h3 class="h6 my-0">Password</h3><small class="text-body-secondary">At least 8 characters, typed twice</small></li>
+        </ul>
       </div>
 
-      <div class="row g-4">
-
-        <!-- signup form -->
-        <div class="col-lg-7">
-          <div class="card">
-            <div class="card-body p-4">
-              <div id="formAlert" role="alert" aria-live="polite"></div>
-
-              <!-- novalidate so our js validation is used instead -->
-              <form id="signupForm" novalidate>
-                <div class="mb-3">
-                  <label for="fullName" class="form-label">Full name *</label>
-                  <input type="text" class="form-control" id="fullName" name="fullName"
-                         placeholder="Name" autocomplete="name" maxlength="80" required>
-                  <div class="invalid-feedback"></div>
-                </div>
-
-                <div class="mb-3">
-                  <label for="email" class="form-label">Email address *</label>
-                  <input type="email" class="form-control" id="email" name="email"
-                         placeholder="user@example.com" autocomplete="email" maxlength="254" required>
-                  <div class="invalid-feedback"></div>
-                </div>
-
-                <div class="row">
-                  <div class="col-sm-4 mb-3">
-                    <label for="age" class="form-label">Age *</label>
-                    <input type="text" inputmode="numeric" class="form-control" id="age" name="age"
-                           placeholder="21" maxlength="3" required>
-                    <div class="invalid-feedback"></div>
-                  </div>
-                  <div class="col-sm-8 mb-3">
-                    <label for="phone" class="form-label">Phone <span class="fw-normal">(optional)</span></label>
-                    <input type="tel" class="form-control" id="phone" name="phone"
-                           placeholder="(111) 111-1111" autocomplete="tel" maxlength="25">
-                    <div class="invalid-feedback"></div>
-                  </div>
-                </div>
-
-                <div class="mb-4">
-                  <label for="address" class="form-label">Address *</label>
-                  <input type="text" class="form-control" id="address" name="address"
-                         placeholder="Westgate Building, University Park, PA 16802" autocomplete="street-address" maxlength="140" required>
-                  <div class="invalid-feedback"></div>
-                </div>
-
-                <div class="d-flex flex-wrap gap-2">
-                  <button type="submit" class="btn btn-primary btn-lg">Create account</button>
-                  <button type="reset" class="btn btn-light btn-lg">Clear form</button>
-                </div>
-              </form>
+      <!-- signup form -->
+      <div class="col-md-7 col-lg-8">
+        <div id="formAlert" role="alert" aria-live="polite"></div>
+        <!-- novalidate so our js validation is used instead -->
+        <form id="signupForm" novalidate>
+          <h2 class="h4 mb-3">Your details</h2>
+          <div class="row g-3">
+            <div class="col-12">
+              <label for="fullName" class="form-label">Full name *</label>
+              <input type="text" class="form-control" id="fullName" name="fullName" placeholder="Name" autocomplete="name" maxlength="80" required>
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="col-12">
+              <label for="email" class="form-label">Email address *</label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="user@example.com" autocomplete="email" maxlength="254" required>
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="col-sm-4">
+              <label for="age" class="form-label">Age *</label>
+              <input type="text" inputmode="numeric" class="form-control" id="age" name="age" placeholder="21" maxlength="3" required>
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="col-sm-8">
+              <label for="phone" class="form-label">Phone <span class="text-body-secondary">(optional)</span></label>
+              <input type="tel" class="form-control" id="phone" name="phone" placeholder="(111) 111-1111" autocomplete="tel" maxlength="25">
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="col-12">
+              <label for="address" class="form-label">Address *</label>
+              <input type="text" class="form-control" id="address" name="address" placeholder="Westgate Building, University Park, PA 16802" autocomplete="street-address" maxlength="140" required>
+              <div class="invalid-feedback"></div>
             </div>
           </div>
-        </div>
 
-        <!-- rules card -->
-        <div class="col-lg-5">
-          <div class="card">
-            <div class="card-body p-4">
-              <h2 class="card-title h5 fw-bold"><i class="bi bi-shield-check me-1"></i>Validation rules</h2>
-              <ul class="ps-3 mb-0">
-                <li><strong>Name:</strong> 2 to 60 letters (spaces, hyphens and apostrophes allowed)</li>
-                <li><strong>Email:</strong> must be a valid format and not already registered</li>
-                <li><strong>Age:</strong> a whole number from 13 to 120</li>
-                <li><strong>Phone:</strong> optional, 10 to 15 digits if provided</li>
-                <li><strong>Address:</strong> 5 to 120 characters</li>
-              </ul>
+          <hr class="my-4">
+
+          <h2 class="h4 mb-3">Password</h2>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label for="password" class="form-label">Password *</label>
+              <input type="password" class="form-control" id="password" name="password" autocomplete="new-password" minlength="8" maxlength="128" required aria-describedby="passwordHelp">
+              <div class="invalid-feedback"></div>
+              <div id="passwordHelp" class="form-text">At least 8 characters.</div>
+            </div>
+            <div class="col-sm-6">
+              <label for="confirm" class="form-label">Confirm password *</label>
+              <input type="password" class="form-control" id="confirm" name="confirm" autocomplete="new-password" maxlength="128" required>
+              <div class="invalid-feedback"></div>
             </div>
           </div>
-        </div>
 
+          <hr class="my-4">
+
+          <button type="submit" class="w-100 btn btn-primary btn-lg">Create account</button>
+          <div class="d-flex justify-content-between align-items-center mt-3">
+            <button type="reset" class="btn btn-link px-0">Clear form</button>
+            <span class="small">Already a member? <a href="login.html">Log in</a></span>
+          </div>
+        </form>
       </div>
     </div>
   </main>
-  <footer class="site-footer">
-    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
-      <span><strong>Partwise</strong> &middot; Web Development group project</span>
-      <span class="small">Oliver Aaron &middot; Jeremy Hou &middot; Miles Alford &middot; Anson Poon &middot; Aryan Vir</span>
-    </div>
-  </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- footer: bootstrap footers example -->
+  <div class="container">
+    <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+      <p class="col-md-4 mb-0 text-body-secondary">&copy; 2026 Partwise &middot; Web Development group project</p>
+      <a href="index.html" class="col-md-4 d-flex align-items-center justify-content-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none" aria-label="Partwise home"><i class="bi bi-cpu-fill fs-4" aria-hidden="true"></i></a>
+      <p class="col-md-4 mb-0 small text-body-secondary text-md-end">Oliver Aaron &middot; Jeremy Hou &middot; Miles Alford &middot; Anson Poon &middot; Aryan Vir</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/cart-count.js"></script>
+  <script src="js/session.js"></script>
   <script src="js/validate.js"></script>
-  <script src="js/storage.js"></script>
   <script src="js/signup.js"></script>
 </body>
 </html>
